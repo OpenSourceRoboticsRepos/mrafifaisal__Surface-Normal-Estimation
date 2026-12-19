@@ -1,0 +1,11 @@
+#!/bin/sh
+# Debian ships Magick++-config only under an arch-specific path; the upstream
+# meson.build calls it from PATH. Answer from pkg-config, using the HDRI build
+# (as on Arch/Manjaro, where upstream was developed): save_texture.cpp sizes its
+# glGetTextureImage buffers with sizeof(Magick::Quantum), which must be a float.
+PC=Magick++-7.Q16HDRI
+case "$1" in
+  --cppflags|--cxxflags) pkg-config --cflags "$PC" ;;
+  --ldflags|--libs) pkg-config --libs "$PC" ;;
+  *) pkg-config --modversion "$PC" ;;
+esac
